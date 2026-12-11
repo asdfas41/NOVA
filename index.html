@@ -1,0 +1,370 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA | Personal Portal</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 45px 20px;
+    background: #090909;
+    color: #f5f5f5;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 85px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 5px;
+}
+
+.version { color: #666; font-size: 12px; }
+
+.clock {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+#time {
+    font-size: clamp(55px, 12vw, 85px);
+    font-weight: 300;
+}
+
+#date { color: #888; margin-top: 12px; }
+
+.search {
+    display: flex;
+    background: #171717;
+    border: 1px solid #292929;
+    border-radius: 12px;
+    padding: 6px;
+    margin-bottom: 55px;
+}
+
+input {
+    background: transparent;
+    border: 1px solid #292929;
+    color: white;
+    border-radius: 8px;
+    padding: 12px;
+    outline: none;
+    min-width: 0;
+}
+
+.search input {
+    flex: 1;
+    border: none;
+}
+
+button {
+    background: #eee;
+    color: #111;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    cursor: pointer;
+}
+
+button:hover { background: #ccc; }
+
+h3 {
+    color: #888;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+section { margin-bottom: 55px; }
+
+.links {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.link {
+    background: #141414;
+    border: 1px solid #252525;
+    padding: 18px 10px;
+    border-radius: 12px;
+    text-align: center;
+    color: white;
+    text-decoration: none;
+    transition: .2s;
+    overflow-wrap: anywhere;
+}
+
+.link:hover {
+    background: #222;
+    transform: translateY(-3px);
+}
+
+.delete {
+    display: block;
+    margin: 12px auto 0;
+    padding: 5px 10px;
+    font-size: 11px;
+    background: #292929;
+    color: #aaa;
+}
+
+.add-form {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.add-form input { flex: 1; width: 30%; }
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.news {
+    display: block;
+    background: #141414;
+    border: 1px solid #252525;
+    border-radius: 12px;
+    padding: 22px;
+    color: white;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.news:hover { background: #222; }
+
+.news small {
+    display: block;
+    color: #777;
+    margin-top: 8px;
+}
+
+textarea {
+    width: 100%;
+    height: 130px;
+    background: #141414;
+    border: 1px solid #252525;
+    border-radius: 12px;
+    color: white;
+    padding: 18px;
+    resize: vertical;
+}
+
+footer {
+    text-align: center;
+    color: #555;
+    font-size: 12px;
+    margin-top: 70px;
+}
+
+@media(max-width: 500px) {
+    .links { grid-template-columns: repeat(2, 1fr); }
+    .news-grid { grid-template-columns: 1fr; }
+    .add-form { flex-wrap: wrap; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <div class="logo">NOVA.</div>
+    <div class="version">PERSONAL PORTAL / 02</div>
+</header>
+
+<div class="clock">
+    <div id="time">00:00:00</div>
+    <div id="date"></div>
+</div>
+
+<form class="search" id="searchForm">
+    <input id="searchInput" placeholder="검색어를 입력하세요...">
+    <button>검색</button>
+</form>
+
+<section>
+    <h3>MY FAVORITES</h3>
+    <div class="links" id="favorites"></div>
+
+    <form class="add-form" id="addForm">
+        <input id="siteName" placeholder="사이트 이름" required>
+        <input id="siteUrl" placeholder="주소 (https://...)" required>
+        <button type="submit">추가 +</button>
+    </form>
+</section>
+
+<section>
+    <h3>NEWS CENTER</h3>
+    <div class="news-grid">
+        <a class="news" href="https://news.google.com/search?q=한국" target="_blank">
+            국내 뉴스
+            <small>대한민국 주요 소식 →</small>
+        </a>
+        <a class="news" href="https://news.google.com/search?q=세계" target="_blank">
+            세계 뉴스
+            <small>세계 주요 소식 →</small>
+        </a>
+        <a class="news" href="https://news.google.com/search?q=과학" target="_blank">
+            과학 뉴스
+            <small>과학과 기술 →</small>
+        </a>
+        <a class="news" href="https://news.google.com/search?q=IT" target="_blank">
+            IT 뉴스
+            <small>IT와 게임 기술 →</small>
+        </a>
+    </div>
+</section>
+
+<section>
+    <h3>QUICK MEMO</h3>
+    <textarea id="memo" placeholder="메모를 작성하세요..."></textarea>
+</section>
+
+<footer>NOVA PERSONAL PORTAL · 2026</footer>
+
+</div>
+
+<script>
+// 시계
+function updateClock() {
+    const now = new Date();
+
+    document.getElementById("time").textContent =
+        now.toLocaleTimeString("ko-KR", {hour12:false});
+
+    document.getElementById("date").textContent =
+        now.toLocaleDateString("ko-KR", {
+            year:"numeric",
+            month:"long",
+            day:"numeric",
+            weekday:"long"
+        });
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+// 검색
+document.getElementById("searchForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const q = document.getElementById("searchInput").value.trim();
+
+    if(q) {
+        window.open(
+            "https://www.google.com/search?q=" + encodeURIComponent(q),
+            "_blank"
+        );
+    }
+});
+
+// 즐겨찾기
+const defaultFavorites = [
+    {name:"Google", url:"https://www.google.com"},
+    {name:"YouTube", url:"https://www.youtube.com"},
+    {name:"Spotify", url:"https://open.spotify.com"},
+    {name:"GitHub", url:"https://github.com"}
+];
+
+let favorites = JSON.parse(
+    localStorage.getItem("novaFavorites") || "null"
+) || defaultFavorites;
+
+const favoriteArea = document.getElementById("favorites");
+
+function saveFavorites() {
+    localStorage.setItem("novaFavorites", JSON.stringify(favorites));
+}
+
+function renderFavorites() {
+    favoriteArea.replaceChildren();
+
+    favorites.forEach((site, index) => {
+        const card = document.createElement("div");
+        card.className = "link";
+
+        const link = document.createElement("a");
+        link.href = site.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = site.name;
+        link.style.color = "white";
+        link.style.textDecoration = "none";
+
+        const del = document.createElement("button");
+        del.className = "delete";
+        del.textContent = "삭제";
+
+        del.addEventListener("click", () => {
+            favorites.splice(index, 1);
+            saveFavorites();
+            renderFavorites();
+        });
+
+        card.append(link, del);
+        favoriteArea.appendChild(card);
+    });
+}
+
+document.getElementById("addForm").addEventListener("submit", e => {
+    e.preventDefault();
+
+    const name = document.getElementById("siteName").value.trim();
+    let url = document.getElementById("siteUrl").value.trim();
+
+    if(!name) return;
+
+    if(!/^https?:\/\//i.test(url)) {
+        alert("주소는 https:// 또는 http://로 시작해야 합니다.");
+        return;
+    }
+
+    try {
+        const parsed = new URL(url);
+        if(!["http:", "https:"].includes(parsed.protocol)) {
+            throw new Error();
+        }
+        url = parsed.href;
+    } catch {
+        alert("올바른 사이트 주소를 입력해 주세요.");
+        return;
+    }
+
+    favorites.push({name, url});
+    saveFavorites();
+    renderFavorites();
+
+    e.target.reset();
+});
+
+renderFavorites();
+
+// 메모 자동 저장
+const memo = document.getElementById("memo");
+memo.value = localStorage.getItem("novaMemo") || "";
+
+memo.addEventListener("input", () => {
+    localStorage.setItem("novaMemo", memo.value);
+});
+</script>
+
+</body>
+</html>
